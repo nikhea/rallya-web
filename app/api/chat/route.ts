@@ -1,13 +1,13 @@
-import { openai } from "@ai-sdk/openai";
-import { frontendTools } from "@assistant-ui/ai-sdk";
+import { openai } from "@ai-sdk/openai"
+import { frontendTools } from "@assistant-ui/ai-sdk"
 import {
   type JSONSchema7,
   streamText,
   convertToModelMessages,
   type UIMessage,
-} from "ai";
+} from "ai"
 
-export const maxDuration = 30;
+export const maxDuration = 30
 
 export async function POST(req: Request) {
   const {
@@ -15,10 +15,10 @@ export async function POST(req: Request) {
     system,
     tools,
   }: {
-    messages: UIMessage[];
-    system?: string;
-    tools?: Record<string, { description?: string; parameters: JSONSchema7 }>;
-  } = await req.json();
+    messages: UIMessage[]
+    system?: string
+    tools?: Record<string, { description?: string; parameters: JSONSchema7 }>
+  } = await req.json()
 
   const result = streamText({
     model: openai.responses("gpt-6-luna"),
@@ -33,11 +33,11 @@ export async function POST(req: Request) {
         reasoningSummary: "auto",
       },
     },
-  });
+  })
 
   return result.toUIMessageStreamResponse({
     sendReasoning: true,
     onError: (error) =>
       error instanceof Error ? error.message : String(error),
-  });
+  })
 }

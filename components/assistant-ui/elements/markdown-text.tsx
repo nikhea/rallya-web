@@ -1,51 +1,51 @@
-"use client";
+"use client"
 
-import "@assistant-ui/react-markdown/styles/dot.css";
+import "@assistant-ui/react-markdown/styles/dot.css"
 
 import {
   type CodeHeaderProps,
   MarkdownTextPrimitive,
   unstable_memoizeMarkdownComponents as memoizeMarkdownComponents,
   useIsMarkdownCodeBlock,
-} from "@assistant-ui/react-markdown";
-import remarkGfm from "remark-gfm";
-import { type FC, memo, useMemo, useRef } from "react";
-import type { TextMessagePartProps } from "@assistant-ui/react";
-import { CheckIcon, CopyIcon } from "lucide-react";
+} from "@assistant-ui/react-markdown"
+import remarkGfm from "remark-gfm"
+import { type FC, memo, useMemo, useRef } from "react"
+import type { TextMessagePartProps } from "@assistant-ui/react"
+import { CheckIcon, CopyIcon } from "lucide-react"
 
-import { TooltipIconButton } from "@/components/assistant-ui/elements/tooltip-icon-button";
-import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
-import { cn } from "@/lib/utils";
+import { TooltipIconButton } from "@/components/assistant-ui/elements/tooltip-icon-button"
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+import { cn } from "@/lib/utils"
 
 type MarkdownTextProps = Partial<TextMessagePartProps> & {
-  components?: Parameters<typeof memoizeMarkdownComponents>[0];
-};
+  components?: Parameters<typeof memoizeMarkdownComponents>[0]
+}
 
 const useShallowStable = <T extends Record<string, unknown> | undefined>(
-  value: T,
+  value: T
 ): T => {
-  const ref = useRef(value);
+  const ref = useRef(value)
   if (value !== ref.current) {
-    const prev = ref.current;
+    const prev = ref.current
     const stable =
       value !== undefined &&
       prev !== undefined &&
       Object.keys(prev).length === Object.keys(value).length &&
-      Object.keys(value).every((key) => prev[key] === value[key]);
-    if (!stable) ref.current = value;
+      Object.keys(value).every((key) => prev[key] === value[key])
+    if (!stable) ref.current = value
   }
-  return ref.current;
-};
+  return ref.current
+}
 
 const MarkdownTextImpl: FC<MarkdownTextProps> = ({ components }) => {
-  const stableComponents = useShallowStable(components);
+  const stableComponents = useShallowStable(components)
   const markdownComponents = useMemo(() => {
-    if (!stableComponents) return defaultComponents;
+    if (!stableComponents) return defaultComponents
     return {
       ...defaultComponents,
       ...memoizeMarkdownComponents(stableComponents),
-    };
-  }, [stableComponents]);
+    }
+  }, [stableComponents])
 
   return (
     <MarkdownTextPrimitive
@@ -54,17 +54,17 @@ const MarkdownTextImpl: FC<MarkdownTextProps> = ({ components }) => {
       components={markdownComponents}
       defer
     />
-  );
-};
+  )
+}
 
-export const MarkdownText = memo(MarkdownTextImpl);
+export const MarkdownText = memo(MarkdownTextImpl)
 
 const CodeHeader: FC<CodeHeaderProps> = ({ language, code }) => {
-  const { isCopied, copyToClipboard } = useCopyToClipboard();
+  const { isCopied, copyToClipboard } = useCopyToClipboard()
   const onCopy = () => {
-    if (!code || isCopied) return;
-    copyToClipboard(code);
-  };
+    if (!code || isCopied) return
+    copyToClipboard(code)
+  }
 
   return (
     <div className="aui-code-header-root border-border/50 bg-muted/50 mt-3 flex items-center justify-between rounded-t-xl border border-b-0 px-3.5 py-1.5 text-xs">
@@ -80,15 +80,15 @@ const CodeHeader: FC<CodeHeaderProps> = ({ language, code }) => {
         )}
       </TooltipIconButton>
     </div>
-  );
-};
+  )
+}
 
 const defaultComponents = memoizeMarkdownComponents({
   h1: ({ className, ...props }) => (
     <h1
       className={cn(
         "aui-md-h1 mt-5 mb-2 scroll-m-20 text-xl font-semibold first:mt-0 last:mb-0",
-        className,
+        className
       )}
       {...props}
     />
@@ -97,7 +97,7 @@ const defaultComponents = memoizeMarkdownComponents({
     <h2
       className={cn(
         "aui-md-h2 mt-5 mb-2 scroll-m-20 text-lg font-semibold first:mt-0 last:mb-0",
-        className,
+        className
       )}
       {...props}
     />
@@ -106,7 +106,7 @@ const defaultComponents = memoizeMarkdownComponents({
     <h3
       className={cn(
         "aui-md-h3 mt-4 mb-1.5 scroll-m-20 text-base font-semibold first:mt-0 last:mb-0",
-        className,
+        className
       )}
       {...props}
     />
@@ -115,7 +115,7 @@ const defaultComponents = memoizeMarkdownComponents({
     <h4
       className={cn(
         "aui-md-h4 mt-3.5 mb-1 scroll-m-20 text-base font-medium first:mt-0 last:mb-0",
-        className,
+        className
       )}
       {...props}
     />
@@ -124,7 +124,7 @@ const defaultComponents = memoizeMarkdownComponents({
     <h5
       className={cn(
         "aui-md-h5 mt-3 mb-1 text-sm font-semibold first:mt-0 last:mb-0",
-        className,
+        className
       )}
       {...props}
     />
@@ -133,7 +133,7 @@ const defaultComponents = memoizeMarkdownComponents({
     <h6
       className={cn(
         "aui-md-h6 mt-3 mb-1 text-sm font-medium first:mt-0 last:mb-0",
-        className,
+        className
       )}
       {...props}
     />
@@ -142,7 +142,7 @@ const defaultComponents = memoizeMarkdownComponents({
     <p
       className={cn(
         "aui-md-p my-3 leading-relaxed first:mt-0 last:mb-0",
-        className,
+        className
       )}
       {...props}
     />
@@ -151,7 +151,7 @@ const defaultComponents = memoizeMarkdownComponents({
     <a
       className={cn(
         "aui-md-a text-primary hover:text-primary/80 underline underline-offset-2",
-        className,
+        className
       )}
       {...props}
     />
@@ -160,7 +160,7 @@ const defaultComponents = memoizeMarkdownComponents({
     <blockquote
       className={cn(
         "aui-md-blockquote border-muted-foreground/30 text-muted-foreground my-3 border-s-2 ps-4",
-        className,
+        className
       )}
       {...props}
     />
@@ -169,7 +169,7 @@ const defaultComponents = memoizeMarkdownComponents({
     <ul
       className={cn(
         "aui-md-ul marker:text-muted-foreground my-3 ms-5 list-disc [&>li]:mt-1",
-        className,
+        className
       )}
       {...props}
     />
@@ -178,7 +178,7 @@ const defaultComponents = memoizeMarkdownComponents({
     <ol
       className={cn(
         "aui-md-ol marker:text-muted-foreground my-3 ms-5 list-decimal [&>li]:mt-1",
-        className,
+        className
       )}
       {...props}
     />
@@ -194,7 +194,7 @@ const defaultComponents = memoizeMarkdownComponents({
       <table
         className={cn(
           "aui-md-table w-full border-separate border-spacing-0",
-          className,
+          className
         )}
         {...props}
       />
@@ -204,7 +204,7 @@ const defaultComponents = memoizeMarkdownComponents({
     <th
       className={cn(
         "aui-md-th bg-muted px-3 py-1.5 text-start font-medium first:rounded-ss-lg last:rounded-se-lg [[align=center]]:text-center [[align=right]]:text-right",
-        className,
+        className
       )}
       {...props}
     />
@@ -213,7 +213,7 @@ const defaultComponents = memoizeMarkdownComponents({
     <td
       className={cn(
         "aui-md-td border-muted-foreground/20 border-s border-b px-3 py-1.5 text-start last:border-e [[align=center]]:text-center [[align=right]]:text-right",
-        className,
+        className
       )}
       {...props}
     />
@@ -222,7 +222,7 @@ const defaultComponents = memoizeMarkdownComponents({
     <tr
       className={cn(
         "aui-md-tr m-0 border-b p-0 first:border-t [&:last-child>td:first-child]:rounded-es-lg [&:last-child>td:last-child]:rounded-ee-lg",
-        className,
+        className
       )}
       {...props}
     />
@@ -246,23 +246,23 @@ const defaultComponents = memoizeMarkdownComponents({
     <pre
       className={cn(
         "aui-md-pre border-border/50 bg-muted/30 overflow-x-auto rounded-t-none rounded-b-xl border border-t-0 p-3.5 text-[13px] leading-relaxed",
-        className,
+        className
       )}
       {...props}
     />
   ),
   code: function Code({ className, ...props }) {
-    const isCodeBlock = useIsMarkdownCodeBlock();
+    const isCodeBlock = useIsMarkdownCodeBlock()
     return (
       <code
         className={cn(
           !isCodeBlock &&
             "aui-md-inline-code bg-muted rounded-md px-1.5 py-0.5 font-mono text-[0.85em]",
-          className,
+          className
         )}
         {...props}
       />
-    );
+    )
   },
   CodeHeader,
-});
+})

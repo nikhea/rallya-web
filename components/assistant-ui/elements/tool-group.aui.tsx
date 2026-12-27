@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   memo,
@@ -7,18 +7,18 @@ import {
   useState,
   type FC,
   type PropsWithChildren,
-} from "react";
-import { ChevronDownIcon, LoaderIcon } from "lucide-react";
-import { cva, type VariantProps } from "class-variance-authority";
-import { useScrollLock } from "@assistant-ui/react";
+} from "react"
+import { ChevronDownIcon, LoaderIcon } from "lucide-react"
+import { cva, type VariantProps } from "class-variance-authority"
+import { useScrollLock } from "@assistant-ui/react"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import { cn } from "@/lib/utils";
+} from "@/components/ui/collapsible"
+import { cn } from "@/lib/utils"
 
-const ANIMATION_DURATION = 200;
+const ANIMATION_DURATION = 200
 
 const toolGroupVariants = cva("aui-tool-group-root group/tool-group w-full", {
   variants: {
@@ -29,17 +29,17 @@ const toolGroupVariants = cva("aui-tool-group-root group/tool-group w-full", {
     },
   },
   defaultVariants: { variant: "outline" },
-});
+})
 
 export type ToolGroupRootProps = Omit<
   React.ComponentProps<typeof Collapsible>,
   "open" | "onOpenChange"
 > &
   VariantProps<typeof toolGroupVariants> & {
-    open?: boolean;
-    onOpenChange?: (open: boolean) => void;
-    defaultOpen?: boolean;
-  };
+    open?: boolean
+    onOpenChange?: (open: boolean) => void
+    defaultOpen?: boolean
+  }
 
 function ToolGroupRoot({
   className,
@@ -50,23 +50,23 @@ function ToolGroupRoot({
   children,
   ...props
 }: ToolGroupRootProps) {
-  const collapsibleRef = useRef<HTMLDivElement>(null);
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
-  const lockScroll = useScrollLock(collapsibleRef, ANIMATION_DURATION);
+  const collapsibleRef = useRef<HTMLDivElement>(null)
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
+  const lockScroll = useScrollLock(collapsibleRef, ANIMATION_DURATION)
 
-  const isControlled = controlledOpen !== undefined;
-  const isOpen = isControlled ? controlledOpen : uncontrolledOpen;
+  const isControlled = controlledOpen !== undefined
+  const isOpen = isControlled ? controlledOpen : uncontrolledOpen
 
   const handleOpenChange = useCallback(
     (open: boolean) => {
-      lockScroll();
+      lockScroll()
       if (!isControlled) {
-        setUncontrolledOpen(open);
+        setUncontrolledOpen(open)
       }
-      controlledOnOpenChange?.(open);
+      controlledOnOpenChange?.(open)
     },
-    [lockScroll, isControlled, controlledOnOpenChange],
-  );
+    [lockScroll, isControlled, controlledOnOpenChange]
+  )
 
   return (
     <Collapsible
@@ -78,7 +78,7 @@ function ToolGroupRoot({
       className={cn(
         toolGroupVariants({ variant }),
         "group/tool-group-root",
-        className,
+        className
       )}
       style={
         {
@@ -89,7 +89,7 @@ function ToolGroupRoot({
     >
       {children}
     </Collapsible>
-  );
+  )
 }
 
 function ToolGroupTrigger({
@@ -98,10 +98,10 @@ function ToolGroupTrigger({
   className,
   ...props
 }: React.ComponentProps<typeof CollapsibleTrigger> & {
-  count: number;
-  active?: boolean;
+  count: number
+  active?: boolean
 }) {
-  const label = `${count} tool ${count === 1 ? "call" : "calls"}`;
+  const label = `${count} tool ${count === 1 ? "call" : "calls"}`
 
   return (
     <CollapsibleTrigger
@@ -111,7 +111,7 @@ function ToolGroupTrigger({
         "group-data-[variant=ghost]/tool-group-root:text-muted-foreground group-data-[variant=ghost]/tool-group-root:hover:text-foreground group-data-[variant=ghost]/tool-group-root:py-1.5",
         "group-data-[variant=outline]/tool-group-root:w-full group-data-[variant=outline]/tool-group-root:px-4",
         "group-data-[variant=muted]/tool-group-root:w-full group-data-[variant=muted]/tool-group-root:px-4",
-        className,
+        className
       )}
       {...props}
     >
@@ -128,7 +128,7 @@ function ToolGroupTrigger({
           "group-data-[variant=ghost]/tool-group-root:font-normal",
           "group-data-[variant=outline]/tool-group-root:grow",
           "group-data-[variant=muted]/tool-group-root:grow",
-          active && "shimmer motion-reduce:animate-none",
+          active && "shimmer motion-reduce:animate-none"
         )}
       >
         {label}
@@ -140,11 +140,11 @@ function ToolGroupTrigger({
           "transition-transform duration-(--animation-duration) ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
           "-rotate-90",
           "group-data-open/trigger:rotate-0",
-          "group-data-panel-open/trigger:rotate-0",
+          "group-data-panel-open/trigger:rotate-0"
         )}
       />
     </CollapsibleTrigger>
-  );
+  )
 }
 
 function ToolGroupContent({
@@ -163,7 +163,7 @@ function ToolGroupContent({
         "data-closed:fill-mode-forwards",
         "data-closed:pointer-events-none",
         "[--tw-duration:var(--animation-duration)]",
-        className,
+        className
       )}
       {...props}
     >
@@ -178,35 +178,35 @@ function ToolGroupContent({
           "[&>*:nth-child(2)]:[animation-delay:40ms]",
           "[&>*:nth-child(3)]:[animation-delay:80ms]",
           "[&>*:nth-child(4)]:[animation-delay:120ms]",
-          "[&>*:nth-child(n+5)]:[animation-delay:160ms]",
+          "[&>*:nth-child(n+5)]:[animation-delay:160ms]"
         )}
       >
         {children}
       </div>
     </CollapsibleContent>
-  );
+  )
 }
 
 type ToolGroupComponent = FC<
   PropsWithChildren<{ startIndex: number; endIndex: number }>
 > & {
-  Root: typeof ToolGroupRoot;
-  Trigger: typeof ToolGroupTrigger;
-  Content: typeof ToolGroupContent;
-};
+  Root: typeof ToolGroupRoot
+  Trigger: typeof ToolGroupTrigger
+  Content: typeof ToolGroupContent
+}
 
 const ToolGroupImpl: FC<
   PropsWithChildren<{ startIndex: number; endIndex: number }>
 > = ({ children, startIndex, endIndex }) => {
-  const toolCount = endIndex - startIndex + 1;
+  const toolCount = endIndex - startIndex + 1
 
   return (
     <ToolGroupRoot>
       <ToolGroupTrigger count={toolCount} />
       <ToolGroupContent>{children}</ToolGroupContent>
     </ToolGroupRoot>
-  );
-};
+  )
+}
 
 /**
  * @deprecated This wrapper targets the legacy `components.ToolGroup` prop
@@ -214,12 +214,12 @@ const ToolGroupImpl: FC<
  * a `groupBy` returning `"group-tool"` and compose `ToolGroupRoot` /
  * `ToolGroupTrigger` / `ToolGroupContent` directly. See `thread.tsx`.
  */
-const ToolGroup = memo(ToolGroupImpl) as unknown as ToolGroupComponent;
+const ToolGroup = memo(ToolGroupImpl) as unknown as ToolGroupComponent
 
-ToolGroup.displayName = "ToolGroup";
-ToolGroup.Root = ToolGroupRoot;
-ToolGroup.Trigger = ToolGroupTrigger;
-ToolGroup.Content = ToolGroupContent;
+ToolGroup.displayName = "ToolGroup"
+ToolGroup.Root = ToolGroupRoot
+ToolGroup.Trigger = ToolGroupTrigger
+ToolGroup.Content = ToolGroupContent
 
 export {
   ToolGroup,
@@ -227,4 +227,4 @@ export {
   ToolGroupTrigger,
   ToolGroupContent,
   toolGroupVariants,
-};
+}

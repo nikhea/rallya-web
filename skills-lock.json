@@ -43,6 +43,12 @@
       "skillPath": "assistant-ui/skills/markdown/SKILL.md",
       "computedHash": "9d458ed1ae816985db02fb18e6a1a272b0b3b75ebcfcef7015ebff563665b0aa"
     },
+    "mastra": {
+      "source": "mastra-ai/skills",
+      "sourceType": "github",
+      "skillPath": "skills/mastra/SKILL.md",
+      "computedHash": "73f845aa59d106d408dfaae1089184fe364acda60fa09683480fdc090417712f"
+    },
     "observability": {
       "source": "assistant-ui/skills",
       "sourceType": "github",

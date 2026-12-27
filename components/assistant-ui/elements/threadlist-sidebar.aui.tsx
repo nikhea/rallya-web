@@ -1,6 +1,12 @@
-import type * as React from "react";
-import { MessagesSquare } from "lucide-react";
-import { GitHubIcon } from "@/components/icons/github";
+"use client"
+
+import type * as React from "react"
+import { useState } from "react"
+import { useRouter } from "next/navigation"
+import { MessagesSquare, PlusIcon } from "lucide-react"
+import { GitHubIcon } from "@/components/icons/github"
+import { Button } from "@/components/ui/button"
+import { createChatThread } from "@/lib/mastra-threads"
 import {
   Sidebar,
   SidebarContent,
@@ -10,8 +16,44 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
-} from "@/components/ui/sidebar";
-import { ThreadList } from "@/components/assistant-ui/elements/thread-list.aui";
+} from "@/components/ui/sidebar"
+import { ThreadList } from "@/components/assistant-ui/elements/thread-list.aui"
+
+function NewChatButton() {
+  const router = useRouter()
+  const [pending, setPending] = useState(false)
+
+  const onClick = async () => {
+    if (pending) return
+    setPending(true)
+    try {
+      // Eager UUID: the thread exists in the backend BEFORE navigating,
+      // so the URL is /chat/:uuid immediately — never a local placeholder.
+      const threadId = await createChatThread()
+      router.push(`/chat/${threadId}`)
+    } catch (error) {
+      console.error("Failed to create chat", error)
+    } finally {
+      setPending(false)
+    }
+  }
+
+  return (
+    <div className="px-0.5 py-1">
+      <Button
+        variant="ghost"
+        onClick={onClick}
+        disabled={pending}
+        className="hover:bg-muted data-active:bg-muted h-8 w-full justify-start gap-2 rounded-md px-2.5 text-sm font-normal"
+      >
+        <PlusIcon className="size-4 shrink-0" />
+        <span className="whitespace-nowrap">
+          {pending ? "Starting…" : "New Chat"}
+        </span>
+      </Button>
+    </div>
+  )
+}
 
 export function ThreadListSidebar({
   ...props
@@ -46,6 +88,7 @@ export function ThreadListSidebar({
         </div>
       </SidebarHeader>
       <SidebarContent className="aui-sidebar-content px-2">
+        <NewChatButton />
         <ThreadList />
       </SidebarContent>
       {props.collapsible !== "none" && <SidebarRail />}
@@ -76,5 +119,5 @@ export function ThreadListSidebar({
         </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
-  );
+  )
 }
